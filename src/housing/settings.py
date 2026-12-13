@@ -43,9 +43,16 @@ class CbsPricesSourceConfig(BaseModel):
     columns: dict[str, str]
 
 
+class CbsKerncijfersEditionConfig(BaseModel):
+    year: int
+    table_id: str
+    columns: dict[str, str]
+
+
 class CbsConfig(BaseModel):
     odata_base_url: str
     prices: CbsPricesSourceConfig
+    kerncijfers: list[CbsKerncijfersEditionConfig] = Field(default_factory=list)
 
 
 class SourcesConfig(BaseModel):

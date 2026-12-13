@@ -7,3 +7,47 @@ cbs:
       region_code: "RegioS"
       period: "Perioden"
       avg_sale_price_eur: "GemiddeldeVerkoopprijs_1"
+
+  kerncijfers:
+    - year: 2019
+      table_id: "84583NED"
+      columns: &kc_cols_2019_2022
+        region_code: "WijkenEnBuurten"
+        municipality_name: "Gemeentenaam_1"
+        region_type: "SoortRegio_2"
+        population: "AantalInwoners_5"
+        avg_woz_k_eur: "GemiddeldeWOZWaardeVanWoningen_35"
+        avg_income_recipient_k_eur: "GemiddeldInkomenPerInkomensontvanger_71"
+        avg_income_resident_k_eur: "GemiddeldInkomenPerInwoner_72"
+    - year: 2020
+      table_id: "84799NED"
+      columns: *kc_cols_2019_2022
+    - year: 2021
+      table_id: "85039NED"
+      columns: *kc_cols_2019_2022
+    - year: 2022
+      table_id: "85318NED"
+      columns: *kc_cols_2019_2022
+    - year: 2023
+      table_id: "85618NED"
+      columns:
+        region_code: "WijkenEnBuurten"
+        municipality_name: "Gemeentenaam_1"
+        region_type: "SoortRegio_2"
+        population: "AantalInwoners_5"
+        avg_woz_k_eur: "GemiddeldeWOZWaardeVanWoningen_36"
+        avg_income_recipient_k_eur: "GemiddeldInkomenPerInkomensontvanger_80"
+        avg_income_resident_k_eur: "GemiddeldInkomenPerInwoner_81"
+    - year: 2024
+      table_id: "85984NED"
+      columns: &kc_cols_2024_2025
+        region_code: "WijkenEnBuurten"
+        municipality_name: "Gemeentenaam_1"
+        region_type: "SoortRegio_2"
+        population: "AantalInwoners_5"
+        avg_woz_k_eur: "GemiddeldeWOZWaardeVanWoningen_39"
+        avg_income_recipient_k_eur: "GemiddeldInkomenPerInkomensontvanger_77"
+        avg_income_resident_k_eur: "GemiddeldInkomenPerInwoner_78"
+    - year: 2025
+      table_id: "86165NED"
+      columns: *kc_cols_2024_2025

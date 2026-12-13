@@ -36,3 +36,16 @@ def load_cbs_prices(
         )
     df = pd.read_parquet(parquet_path)
     return load_dataframe_to_raw(df, table_name="cbs_prices", engine=engine)
+
+
+def load_cbs_kerncijfers(
+    parquet_path: Path = RAW_DATA_DIR / "cbs_kerncijfers.parquet",
+    engine: Engine | None = None,
+) -> int:
+    """Read cached cbs_kerncijfers.parquet and load into Postgres raw.cbs_kerncijfers."""
+    if not parquet_path.exists():
+        raise FileNotFoundError(
+            f"Cached file not found at {parquet_path}. Run 'python -m housing.cli ingest' first."
+        )
+    df = pd.read_parquet(parquet_path)
+    return load_dataframe_to_raw(df, table_name="cbs_kerncijfers", engine=engine)

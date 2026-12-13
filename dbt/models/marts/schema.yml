@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: mart_affordability
+    description: >
+      Two-level Dutch housing affordability mart: municipal sale-price-to-income (1995+)
+      and wijk/buurt WOZ-to-income (2019+). Ratios use CBS personal income per recipient.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - region_code
+              - stat_year
+    columns:
+      - name: region_code
+        data_tests: [not_null]
+      - name: region_name
+        data_tests: [not_null]
+      - name: municipality_code
+        data_tests: [not_null]
+      - name: region_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Gemeente", "Wijk", "Buurt"]
+      - name: stat_year
+        data_tests: [not_null]
+      - name: price_to_income_ratio
+        description: "avg_sale_price_eur / avg_income_recipient_eur (Gemeente level)."
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 2.0
+                max_value: 30.0
+              config:
+                where: "price_to_income_ratio is not null"
+      - name: woz_to_income_ratio
+        description: "avg_woz_eur / avg_income_recipient_eur (Gemeente, Wijk, and Buurt levels)."
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1.5
+                max_value: 35.0
+              config:
+                where: "woz_to_income_ratio is not null"

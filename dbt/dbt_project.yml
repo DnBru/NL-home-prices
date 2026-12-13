@@ -1,0 +1,30 @@
+name: "nl_housing_affordability"
+version: "0.1.0"
+config-version: 2
+
+profile: "nl_housing_affordability"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  nl_housing_affordability:
+    +schema: intermediate
+
+models:
+  nl_housing_affordability:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Untouched CBS and PDOK tables loaded by Python from data/raw/ Parquet caches."
+    tables:
+      - name: cbs_prices
+        description: "CBS 83625NED average existing home sale prices by municipality and period."
+      - name: cbs_kerncijfers
+        description: "Multi-year CBS Kerncijfers wijken en buurten (GM, WK, BU) in x 1,000 EUR."

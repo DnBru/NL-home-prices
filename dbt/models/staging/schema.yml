@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_cbs_prices
+    description: "Cleaned annual municipal home sale prices (EUR) from CBS 83625NED."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - region_code
+              - stat_year
+    columns:
+      - name: region_code
+        data_tests: [not_null]
+      - name: stat_year
+        data_tests: [not_null]
+
+  - name: stg_cbs_kerncijfers
+    description: "Cleaned multi-year CBS Kerncijfers (Gemeente, Wijk, Buurt) scaled from x 1,000 EUR to EUR."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - region_code
+              - stat_year
+    columns:
+      - name: region_code
+        data_tests: [not_null]
+      - name: municipality_code
+        data_tests: [not_null]
+      - name: region_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Gemeente", "Wijk", "Buurt"]
+      - name: stat_year
+        data_tests: [not_null]
