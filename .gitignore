@@ -1,0 +1,21 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local data cache
+.env
+data/
+
+# dbt artifacts
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# Notebooks & OS clutter
+.ipynb_checkpoints/
+Thumbs.db
+.DS_Store
