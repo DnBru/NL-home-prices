@@ -1,0 +1,9 @@
+cbs:
+  odata_base_url: "https://opendata.cbs.nl/ODataApi/odata"
+  prices:
+    table_id: "83625NED"
+    description: "Bestaande koopwoningen; gemiddelde verkoopprijzen, regio"
+    columns:
+      region_code: "RegioS"
+      period: "Perioden"
+      avg_sale_price_eur: "GemiddeldeVerkoopprijs_1"
