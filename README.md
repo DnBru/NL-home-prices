@@ -1,5 +1,4 @@
-# NL Housing Affordability (
-l-housing-affordability)
+# NL Housing Affordability 
 
 Open-source Dutch housing affordability data pipeline (CBS StatLine + PDOK -> PostgreSQL/PostGIS + dbt) and interactive Streamlit dashboard.
 
