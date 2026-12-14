@@ -19,3 +19,5 @@ dbt/logs/
 .ipynb_checkpoints/
 Thumbs.db
 .DS_Store
+
+dbt/.user.yml

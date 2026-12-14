@@ -9,3 +9,5 @@ sources:
         description: "CBS 83625NED average existing home sale prices by municipality and period."
       - name: cbs_kerncijfers
         description: "Multi-year CBS Kerncijfers wijken en buurten (GM, WK, BU) in x 1,000 EUR."
+      - name: pdok_areas
+        description: "PDOK Wijk- en Buurtkaart 2025 land polygons (GM, WK, BU) in EPSG:4326."

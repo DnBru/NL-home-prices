@@ -36,3 +36,17 @@ models:
                 values: ["Gemeente", "Wijk", "Buurt"]
       - name: stat_year
         data_tests: [not_null]
+
+  - name: stg_pdok_areas
+    description: "Simplified EPSG:4326 land polygons from PDOK Wijk- en Buurtkaart."
+    columns:
+      - name: region_code
+        data_tests: [unique, not_null]
+      - name: region_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Gemeente", "Wijk", "Buurt"]
+      - name: geometry
+        data_tests: [not_null]

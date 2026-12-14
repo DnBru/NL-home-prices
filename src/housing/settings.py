@@ -8,13 +8,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CONFIG_DIR = PROJECT_ROOT / "config"
 RAW_DATA_DIR = PROJECT_ROOT / "data" / "raw"
+SEEDS_DIR = PROJECT_ROOT / "dbt" / "seeds"
 
 
 class Settings(BaseSettings):
     """Application settings loaded from environment variables or .env."""
 
     database_url: str = Field(..., alias="DATABASE_URL")
-
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",
         env_file_encoding="utf-8",
@@ -37,6 +37,13 @@ class MunicipalityScopeConfig(BaseModel):
     provinces: list[str] = Field(default_factory=list)
 
 
+class CbsGebiedenSourceConfig(BaseModel):
+    table_id: str
+    edition_year: int
+    description: str
+    columns: dict[str, str]
+
+
 class CbsPricesSourceConfig(BaseModel):
     table_id: str
     description: str
@@ -51,12 +58,28 @@ class CbsKerncijfersEditionConfig(BaseModel):
 
 class CbsConfig(BaseModel):
     odata_base_url: str
+    gebieden: CbsGebiedenSourceConfig | None = None
     prices: CbsPricesSourceConfig
     kerncijfers: list[CbsKerncijfersEditionConfig] = Field(default_factory=list)
 
 
+class PdokLayerConfig(BaseModel):
+    type_name: str
+    code_col: str
+    name_col: str
+
+
+class PdokConfig(BaseModel):
+    wfs_url: str
+    edition_year: int
+    source_crs: str = "EPSG:28992"
+    target_crs: str = "EPSG:4326"
+    layers: dict[str, PdokLayerConfig]
+
+
 class SourcesConfig(BaseModel):
     cbs: CbsConfig
+    pdok: PdokConfig
 
 
 def get_settings() -> Settings:

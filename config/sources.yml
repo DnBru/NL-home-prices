@@ -1,5 +1,14 @@
 cbs:
   odata_base_url: "https://opendata.cbs.nl/ODataApi/odata"
+  gebieden:
+    table_id: "86059NED"
+    edition_year: 2025
+    description: "Gebieden in Nederland 2025"
+    columns:
+      municipality_code: "RegioS"
+      municipality_name: "Naam_2"
+      province_code: "Code_28"
+      province_name: "Naam_29"
   prices:
     table_id: "83625NED"
     description: "Bestaande koopwoningen; gemiddelde verkoopprijzen, regio"
@@ -7,7 +16,6 @@ cbs:
       region_code: "RegioS"
       period: "Perioden"
       avg_sale_price_eur: "GemiddeldeVerkoopprijs_1"
-
   kerncijfers:
     - year: 2019
       table_id: "84583NED"
@@ -51,3 +59,21 @@ cbs:
     - year: 2025
       table_id: "86165NED"
       columns: *kc_cols_2024_2025
+pdok:
+  wfs_url: "https://service.pdok.nl/cbs/wijkenbuurten/2025/wfs/v1_0"
+  edition_year: 2025
+  source_crs: "EPSG:28992"
+  target_crs: "EPSG:4326"
+  layers:
+    Gemeente:
+      type_name: "wijkenbuurten:gemeenten"
+      code_col: "gemeentecode"
+      name_col: "gemeentenaam"
+    Wijk:
+      type_name: "wijkenbuurten:wijken"
+      code_col: "wijkcode"
+      name_col: "wijknaam"
+    Buurt:
+      type_name: "wijkenbuurten:buurten"
+      code_col: "buurtcode"
+      name_col: "buurtnaam"

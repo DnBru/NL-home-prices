@@ -44,3 +44,19 @@ models:
                 max_value: 35.0
               config:
                 where: "woz_to_income_ratio is not null"
+
+  - name: mart_buurt_map
+    description: "Spatial affordability mart joining CBS ratios (2019+) with simplified EPSG:4326 PDOK polygons."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - region_code
+              - stat_year
+    columns:
+      - name: region_code
+        data_tests: [not_null]
+      - name: stat_year
+        data_tests: [not_null]
+      - name: geometry
+        data_tests: [not_null]
