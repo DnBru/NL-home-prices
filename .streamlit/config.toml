@@ -1,0 +1,10 @@
+[theme]
+base = "light"
+primaryColor = "#e05a47"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
