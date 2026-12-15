@@ -143,3 +143,20 @@ def test_extremes_and_trend_charts_flag_merger_stitched_series() -> None:
     assert "Utrecht" in trace_names
     assert trend_fig.layout.hoverlabel.bgcolor == DARK_PALETTE.hover_bg
     assert trend_fig.layout.hoverlabel.font.color == DARK_PALETTE.font_color
+
+
+def test_normalize_sqlalchemy_url_enforces_psycopg_v3() -> None:
+    from app.data_access import _normalize_sqlalchemy_url
+
+    assert (
+        _normalize_sqlalchemy_url("postgres://u:p@host:5432/db")
+        == "postgresql+psycopg://u:p@host:5432/db"
+    )
+    assert (
+        _normalize_sqlalchemy_url("postgresql://u:p@host:5432/db")
+        == "postgresql+psycopg://u:p@host:5432/db"
+    )
+    assert (
+        _normalize_sqlalchemy_url("postgresql+psycopg://u:p@host:5432/db")
+        == "postgresql+psycopg://u:p@host:5432/db"
+    )

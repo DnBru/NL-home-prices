@@ -1,0 +1,63 @@
+name: Scheduled Data Refresh
+
+on:
+  schedule:
+    # Twice weekly (Mon & Thu 05:00 UTC) to pick up CBS releases and keep Supabase active
+    - cron: "0 5 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      ingest_scope:
+        description: "Sources to ingest & reload (cbs = fast stats refresh; all = cbs + annual pdok polygons)"
+        required: true
+        default: "cbs"
+        type: choice
+        options:
+          - cbs
+          - all
+
+concurrency:
+  group: warehouse-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-warehouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Verify Supabase PostGIS connection
+        run: python -c "from housing.db import check_connection; check_connection()"
+
+      - name: Ingest upstream data to data/raw/
+        run: |
+          SCOPE="${{ inputs.ingest_scope || 'cbs' }}"
+          echo "Running ingest with --only ${SCOPE}"
+          python -m housing.cli ingest --only "${SCOPE}"
+
+      - name: Load raw tables into Supabase Postgres
+        run: |
+          SCOPE="${{ inputs.ingest_scope || 'cbs' }}"
+          echo "Running load with --only ${SCOPE}"
+          python -m housing.cli load --only "${SCOPE}"
+
+      - name: Install dbt packages & run dbt build (seeds + models + 35 tests)
+        run: |
+          python -m housing.cli dbt deps
+          python -m housing.cli dbt build

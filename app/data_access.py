@@ -20,22 +20,32 @@ if str(SRC_DIR) not in sys.path and SRC_DIR.exists():
     sys.path.insert(0, str(SRC_DIR))
 
 
+def _normalize_sqlalchemy_url(url: str) -> str:
+    """Ensure SQLAlchemy uses psycopg v3 even when given a plain Postgres URI."""
+    cleaned = url.strip()
+    if cleaned.startswith("postgres://"):
+        return cleaned.replace("postgres://", "postgresql+psycopg://", 1)
+    if cleaned.startswith("postgresql://"):
+        return cleaned.replace("postgresql://", "postgresql+psycopg://", 1)
+    return cleaned
+
+
 def _resolve_database_url() -> str:
     """Resolve DATABASE_URL from env, .env settings, or Streamlit Cloud secrets."""
     env_url = os.getenv("DATABASE_URL")
     if env_url:
-        return env_url
-
+        return _normalize_sqlalchemy_url(env_url)
     try:
         from housing.settings import get_settings
 
-        return get_settings().database_url
+        return get_settings().sqlalchemy_database_url
     except Exception:
         pass
-
-    if "DATABASE_URL" in st.secrets:
-        return str(st.secrets["DATABASE_URL"])
-
+    try:
+        if "DATABASE_URL" in st.secrets:
+            return _normalize_sqlalchemy_url(str(st.secrets["DATABASE_URL"]))
+    except Exception:
+        pass
     raise RuntimeError(
         "DATABASE_URL not configured. Set it in .env locally or in Streamlit Cloud Secrets."
     )
@@ -91,7 +101,7 @@ def pick_default_year(
     count_col: str,
     min_share: float = 0.50,
 ) -> int:
-    """Pick the most recent year where at least `min_share` of regions have data."""
+    """Pick the most recent year where at least min_share of regions have data."""
     sub = coverage_df[coverage_df["region_type"] == region_type].sort_values("stat_year")
     if sub.empty:
         return 2023
@@ -160,7 +170,6 @@ def get_municipal_trends(
         base_sql += " AND municipality_code = ANY(:codes)"
         params["codes"] = list(municipality_codes)
     base_sql += " ORDER BY region_name, stat_year"
-
     with get_db_engine().connect() as conn:
         return pd.read_sql_query(text(base_sql), conn, params=params)
 
@@ -205,6 +214,5 @@ def get_map_layer(
         sql += " AND municipality_code = :municipality_code"
         params["municipality_code"] = municipality_code
     sql += " ORDER BY region_name"
-
     with get_db_engine().connect() as conn:
         return pd.read_sql_query(text(sql), conn, params=params)
