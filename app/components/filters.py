@@ -22,6 +22,8 @@ class ThemePalette:
     border_color: str
     suppressed_fill: str
     suppressed_line: str
+    hover_bg: str
+    hover_border: str
 
 
 LIGHT_PALETTE = ThemePalette(
@@ -35,6 +37,8 @@ LIGHT_PALETTE = ThemePalette(
     border_color="#4a5568",
     suppressed_fill="#d9dde2",
     suppressed_line="#9aa1ab",
+    hover_bg="#ffffff",
+    hover_border="#cbd5e1",
 )
 
 DARK_PALETTE = ThemePalette(
@@ -48,6 +52,8 @@ DARK_PALETTE = ThemePalette(
     border_color="#cbd5e1",
     suppressed_fill="#30363d",
     suppressed_line="#6e7681",
+    hover_bg="#161b22",
+    hover_border="#484f58",
 )
 
 _DARK_CSS = """
@@ -233,7 +239,7 @@ def select_single_municipality(
     label: str = "Municipality",
     allow_all: bool = False,
 ) -> str | None:
-    """Render a municipality dropdown returning `GMxxxx` (or `None` when 'All')."""
+    """Render a municipality dropdown returning GMxxxx (or None when 'All')."""
     options: list[str] = list(munis_df["municipality_code"])
     name_lookup = dict(
         zip(
@@ -271,7 +277,7 @@ def render_sidebar_footer() -> None:
     """Render standard CC-BY 4.0 data attribution in the sidebar."""
     st.sidebar.divider()
     st.sidebar.caption(
-        "**Sources:** CBS StatLine (`83625NED`, *Kerncijfers* 2019-2025) & "
+        "**Sources:** CBS StatLine (83625NED, *Kerncijfers* 2019-2025) & "
         "PDOK *Wijk- en Buurtkaart 2025* (CC-BY 4.0). "
         "Ratios divide property prices/WOZ by CBS personal income per recipient."
     )

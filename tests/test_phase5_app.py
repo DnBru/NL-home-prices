@@ -87,9 +87,11 @@ def test_choropleth_switches_carto_basemap_and_splits_suppressed() -> None:
         df, "woz_to_income_ratio", "WOZ / Income", palette=LIGHT_PALETTE
     )
     fig_dark = build_choropleth_map(df, "woz_to_income_ratio", "WOZ / Income", palette=DARK_PALETTE)
+
     assert len(fig_light.data) == 2
     assert fig_light.layout[LAYOUT_MAP_KEY].style == "carto-positron"
     assert fig_dark.layout[LAYOUT_MAP_KEY].style == "carto-darkmatter"
+    assert fig_dark.layout.hoverlabel.bgcolor == DARK_PALETTE.hover_bg
 
 
 def test_extremes_and_trend_charts_flag_merger_stitched_series() -> None:
@@ -113,6 +115,7 @@ def test_extremes_and_trend_charts_flag_merger_stitched_series() -> None:
         snap, "price_to_income_ratio", "Extremes", "#e05a47", palette=DARK_PALETTE
     )
     assert len(bar_fig.data) == 1
+    assert bar_fig.layout.hoverlabel.bgcolor == DARK_PALETTE.hover_bg
 
     trends = pd.DataFrame(
         [
@@ -138,3 +141,5 @@ def test_extremes_and_trend_charts_flag_merger_stitched_series() -> None:
     trace_names = [t.name for t in trend_fig.data]
     assert "Voorne aan Zee *" in trace_names
     assert "Utrecht" in trace_names
+    assert trend_fig.layout.hoverlabel.bgcolor == DARK_PALETTE.hover_bg
+    assert trend_fig.layout.hoverlabel.font.color == DARK_PALETTE.font_color

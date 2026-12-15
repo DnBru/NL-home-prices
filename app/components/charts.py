@@ -21,6 +21,14 @@ def _fmt_ratio(val: object) -> str:
     return f"{float(val):.2f}x" if pd.notna(val) else "Suppressed / Not published"
 
 
+def _hoverlabel_cfg(palette: ThemePalette) -> dict[str, object]:
+    return {
+        "bgcolor": palette.hover_bg,
+        "bordercolor": palette.hover_border,
+        "font": {"color": palette.font_color, "size": 13},
+    }
+
+
 def _build_feature_collection(frame: pd.DataFrame) -> dict[str, object]:
     return {
         "type": "FeatureCollection",
@@ -163,6 +171,7 @@ def build_choropleth_map(
         paper_bgcolor=palette.paper_bg,
         plot_bgcolor=palette.plot_bg,
         font=dict(color=palette.font_color),
+        hoverlabel=_hoverlabel_cfg(palette),
         height=height,
         margin=dict(l=0, r=0, t=8, b=0),
         **{
@@ -210,6 +219,7 @@ def build_extremes_bar_chart(
         paper_bgcolor=palette.paper_bg,
         plot_bgcolor=palette.plot_bg,
         font=dict(color=palette.font_color),
+        hoverlabel=_hoverlabel_cfg(palette),
         height=340,
         margin=dict(l=10, r=45, t=42, b=25),
         xaxis=dict(
@@ -280,6 +290,7 @@ def build_trend_line_chart(
         paper_bgcolor=palette.paper_bg,
         plot_bgcolor=palette.plot_bg,
         font=dict(color=palette.font_color),
+        hoverlabel=_hoverlabel_cfg(palette),
         height=460,
         hovermode="x unified",
         margin=dict(l=15, r=15, t=25, b=20),
