@@ -68,6 +68,60 @@ _DARK_CSS = """
         background-color: #0e1117 !important;
         color: #e6edf3 !important;
     }
+    /* Header toolbar, 3-dot Main Menu button, and collapsed/expanded sidebar buttons */
+    [data-testid="stHeader"] button,
+    [data-testid="stToolbar"] button,
+    [data-testid="stMainMenu"] button,
+    [data-testid="stMainMenuButton"],
+    [data-testid="stToolbarActionButton"],
+    [data-testid="stExpandSidebarButton"],
+    [data-testid="stSidebarCollapseButton"] {
+        background-color: #161b22 !important;
+        border: 1px solid #30363d !important;
+        border-radius: 6px !important;
+        color: #e6edf3 !important;
+    }
+    [data-testid="stHeader"] button:hover,
+    [data-testid="stMainMenuButton"]:hover,
+    [data-testid="stExpandSidebarButton"]:hover,
+    [data-testid="stSidebarCollapseButton"]:hover {
+        background-color: #21262d !important;
+        border-color: #484f58 !important;
+    }
+    [data-testid="stHeader"] button *,
+    [data-testid="stToolbar"] button *,
+    [data-testid="stMainMenu"] button *,
+    [data-testid="stMainMenuButton"] *,
+    [data-testid="stExpandSidebarButton"] *,
+    [data-testid="stSidebarCollapseButton"] * {
+        color: #e6edf3 !important;
+        -webkit-text-fill-color: #e6edf3 !important;
+    }
+    [data-testid="stHeader"] svg,
+    [data-testid="stHeader"] svg *,
+    [data-testid="stToolbar"] svg,
+    [data-testid="stMainMenu"] svg,
+    [data-testid="stExpandSidebarButton"] svg,
+    [data-testid="stSidebarCollapseButton"] svg {
+        fill: #e6edf3 !important;
+        color: #e6edf3 !important;
+    }
+    /* Main Menu open popover list */
+    [data-testid="stMainMenuPopover"],
+    [data-testid="stMainMenuPopover"] *,
+    [data-testid="stMainMenuList"],
+    [data-testid="stMainMenuItem"] {
+        background-color: #1f242d !important;
+        color: #e6edf3 !important;
+        -webkit-text-fill-color: #e6edf3 !important;
+        border-color: #30363d !important;
+    }
+    [data-testid="stMainMenuItem"]:hover,
+    [data-testid="stMainMenuItem"]:hover * {
+        background-color: #2d3542 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
     [data-testid="stSidebar"] {
         background-color: #161b22 !important;
         border-right: 1px solid #30363d !important;
@@ -75,6 +129,34 @@ _DARK_CSS = """
     [data-testid="stSidebar"] *,
     [data-testid="stSidebarNav"] span {
         color: #e6edf3 !important;
+    }
+    /* Alert banners (st.warning, st.info, st.error, st.success) */
+    [data-testid="stAlert"],
+    [data-testid="stAlertContainer"] {
+        background-color: #1c2331 !important;
+        border: 1px solid #3b4659 !important;
+        border-left: 4px solid #e05a47 !important;
+        border-radius: 8px !important;
+        color: #e6edf3 !important;
+    }
+    [data-testid="stAlertContainer"] *,
+    [data-testid="stAlertContent"] *,
+    [data-testid="stAlertTitle"] * {
+        background-color: transparent !important;
+        color: #e6edf3 !important;
+        -webkit-text-fill-color: #e6edf3 !important;
+    }
+    [data-testid="stAlertDynamicIcon"] svg {
+        fill: #f59e0b !important;
+        color: #f59e0b !important;
+    }
+    /* Inline code pills inside markdown & alerts */
+    code {
+        background-color: #21262d !important;
+        color: #f0f6fc !important;
+        border: 1px solid #30363d !important;
+        border-radius: 4px !important;
+        padding: 1px 5px !important;
     }
     /* KPI Metric cards & delta badges */
     [data-testid="stMetric"] {
