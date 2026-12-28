@@ -9,38 +9,70 @@ from housing.db import get_engine, init_db
 from housing.settings import RAW_DATA_DIR
 
 
-def load_dataframe_to_raw(df: pd.DataFrame, table_name: str, engine: Engine | None = None) -> int:
+def load_dataframe_to_raw(
+    df: pd.DataFrame,
+    table_name: str,
+    engine: Engine | None = None,
+    chunksize: int = 5000,
+) -> int:
     """Idempotently load a DataFrame into raw.<table_name> without dropping dependent dbt views."""
     engine = engine or get_engine()
     init_db()
-
     table_exists = inspect(engine).has_table(table_name, schema="raw")
     with engine.begin() as conn:
         if table_exists:
             conn.execute(text(f"TRUNCATE TABLE raw.{table_name};"))
-            df.to_sql(table_name, con=conn, schema="raw", if_exists="append", index=False)
+            df.to_sql(
+                table_name,
+                con=conn,
+                schema="raw",
+                if_exists="append",
+                index=False,
+                chunksize=chunksize,
+            )
         else:
-            df.to_sql(table_name, con=conn, schema="raw", if_exists="replace", index=False)
-
+            df.to_sql(
+                table_name,
+                con=conn,
+                schema="raw",
+                if_exists="replace",
+                index=False,
+                chunksize=chunksize,
+            )
     print(f"Loaded {len(df):,} rows into raw.{table_name}")
     return len(df)
 
 
 def load_geodataframe_to_raw(
-    gdf: gpd.GeoDataFrame, table_name: str, engine: Engine | None = None
+    gdf: gpd.GeoDataFrame,
+    table_name: str,
+    engine: Engine | None = None,
+    chunksize: int = 1000,
 ) -> int:
     """Idempotently load a GeoDataFrame into PostGIS raw.<table_name> preserving dependent views."""
     engine = engine or get_engine()
     init_db()
-
     table_exists = inspect(engine).has_table(table_name, schema="raw")
     with engine.begin() as conn:
         if table_exists:
             conn.execute(text(f"TRUNCATE TABLE raw.{table_name};"))
-            gdf.to_postgis(table_name, con=conn, schema="raw", if_exists="append", index=False)
+            gdf.to_postgis(
+                table_name,
+                con=conn,
+                schema="raw",
+                if_exists="append",
+                index=False,
+                chunksize=chunksize,
+            )
         else:
-            gdf.to_postgis(table_name, con=conn, schema="raw", if_exists="replace", index=False)
-
+            gdf.to_postgis(
+                table_name,
+                con=conn,
+                schema="raw",
+                if_exists="replace",
+                index=False,
+                chunksize=chunksize,
+            )
     print(f"Loaded {len(gdf):,} spatial rows into raw.{table_name}")
     return len(gdf)
 

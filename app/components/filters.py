@@ -339,7 +339,7 @@ def select_single_municipality(
             options=full_options,
             index=0,
             format_func=lambda c: (
-                "All 120 Randstad municipalities"
+                f"All {len(munis_df)} Dutch municipalities"
                 if c == all_token
                 else f"{name_lookup.get(c, c)} ({c})"
             ),

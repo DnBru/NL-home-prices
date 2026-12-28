@@ -1,9 +1,387 @@
 old_municipality_code,old_municipality_name,new_municipality_code,new_municipality_name,merger_year
-GM0600,Rozenburg,GM0599,Rotterdam,2010
-GM0501,Brielle,GM1992,Voorne aan Zee,2023
-GM0530,Hellevoetsluis,GM1992,Voorne aan Zee,2023
-GM0614,Westvoorne,GM1992,Voorne aan Zee,2023
-GM0398,Heerhugowaard,GM1980,Dijk en Waard,2022
-GM0416,Langedijk,GM1980,Dijk en Waard,2022
+GM0003,Appingedam,GM1979,Eemsdelta,2021
+GM0005,Bedum,GM1966,Het Hogeland,2019
+GM0007,Bellingwedde,GM1950,Westerwolde,2018
+GM0009,Ten Boer,GM0014,Groningen,2019
+GM0010,Delfzijl,GM1979,Eemsdelta,2021
+GM0015,Grootegast,GM1969,Westerkwartier,2019
+GM0017,Haren,GM0014,Groningen,2019
+GM0018,Hoogezand-Sappemeer,GM1952,Midden-Groningen,2018
+GM0022,Leek,GM1969,Westerkwartier,2019
+GM0024,Loppersum,GM1979,Eemsdelta,2021
+GM0025,Marum,GM1969,Westerkwartier,2019
+GM0039,Scheemda,GM1895,Oldambt,2010
+GM0040,Slochteren,GM1952,Midden-Groningen,2018
+GM0048,Vlagtwedde,GM1950,Westerwolde,2018
+GM0051,Skarsterlân,GM1940,De Fryske Marren,2014
+GM0052,Winschoten,GM1895,Oldambt,2010
+GM0053,Winsum,GM1966,Het Hogeland,2019
+GM0055,Boarnsterhim,GM0080,Leeuwarden,2014
+GM0056,Zuidhorn,GM1969,Westerkwartier,2019
+GM0058,Dongeradeel,GM1970,Noardeast-Fryslân,2019
+GM0063,het Bildt,GM1949,Waadhoeke,2018
+GM0064,Bolsward,GM1900,Súdwest-Fryslân,2011
+GM0065,Dantumadeel,GM1891,Dantumadiel,2009
+GM0068,Ferwerderadeel,GM1970,Noardeast-Fryslân,1999
+GM0070,Franekeradeel,GM1949,Waadhoeke,2018
+GM0079,Kollumerland en Nieuwkruisland,GM1970,Noardeast-Fryslân,2019
+GM0081,Leeuwarderadeel,GM0080,Leeuwarden,2018
+GM0082,Lemsterland,GM1940,De Fryske Marren,2014
+GM0083,Menaldumadeel,GM1949,Waadhoeke,2011
+GM0091,Sneek,GM1900,Súdwest-Fryslân,2011
+GM0104,Nijefurd,GM1900,Súdwest-Fryslân,2011
+GM0105,Anloo,GM1680,Aa en Hunze,1998
+GM0107,Beilen,GM1731,Midden-Drenthe,1998
+GM0108,Borger,GM1681,Borger-Odoorn,1998
+GM0110,Dalen,GM0109,Coevorden,1998
+GM0111,Diever,GM1701,Westerveld,1998
+GM0112,Dwingeloo,GM1701,Westerveld,1998
+GM0113,Eelde,GM1730,Tynaarlo,1998
+GM0115,Gasselte,GM1680,Aa en Hunze,1998
+GM0116,Gieten,GM1680,Aa en Hunze,1998
+GM0117,Havelte,GM1701,Westerveld,1998
+GM0120,Norg,GM1699,Noordenveld,1998
+GM0121,Nijeveen,GM0119,Meppel,1998
+GM0122,Odoorn,GM1681,Borger-Odoorn,1998
+GM0123,Oosterhesselen,GM0109,Coevorden,1998
+GM0124,Peize,GM1699,Noordenveld,1998
+GM0125,Roden,GM1699,Noordenveld,1998
+GM0126,Rolde,GM1680,Aa en Hunze,1998
+GM0127,Ruinen,GM1690,De Wolden,1998
+GM0128,Ruinerwold,GM1690,De Wolden,1998
+GM0129,Schoonebeek,GM0114,Emmen,1998
+GM0130,Sleen,GM0109,Coevorden,1998
+GM0131,Smilde,GM1731,Midden-Drenthe,1998
+GM0132,Vledder,GM1701,Westerveld,1998
+GM0133,Vries,GM1730,Tynaarlo,1998
+GM0134,Westerbork,GM1731,Midden-Drenthe,1998
+GM0135,De Wijk,GM1690,De Wolden,1998
+GM0136,Zuidlaren,GM1730,Tynaarlo,1999
+GM0137,Zuidwolde,GM1690,De Wolden,1998
+GM0138,Zweeloo,GM0109,Coevorden,1998
+GM0140,Littenseradiel,GM1900,Súdwest-Fryslân,2018
+GM0142,Ambt Delden,GM1735,Hof van Twente,2001
+GM0143,Avereest,GM0160,Hardenberg,2001
+GM0144,Bathmen,GM0150,Deventer,2005
+GM0149,Denekamp,GM1774,Dinkelland,2002
+GM0151,Diepenheim,GM1735,Hof van Twente,2001
+GM0152,Diepenveen,GM0150,Deventer,1999
+GM0154,Genemuiden,GM1896,Zwartewaterland,2001
+GM0156,Goor,GM1735,Hof van Twente,2001
+GM0157,Gramsbergen,GM0160,Hardenberg,2001
+GM0159,Den Ham,GM1700,Twenterand,2001
+GM0161,Hasselt,GM1896,Zwartewaterland,2001
+GM0162,Heino,GM0177,Raalte,2001
+GM0165,Holten,GM1742,Rijssen-Holten,2001
+GM0169,Markelo,GM1735,Hof van Twente,2001
+GM0170,Nieuwleusen,GM0148,Dalfsen,2001
+GM0174,Olst,GM1773,Olst-Wijhe,2002
+GM0176,Ootmarsum,GM1774,Dinkelland,2001
+GM0178,Rijssen,GM1742,Rijssen-Holten,2003
+GM0179,Stad Delden,GM1735,Hof van Twente,2001
+GM0181,Steenwijk,GM1708,Steenwijkerland,2003
+GM0186,Vriezenveen,GM1700,Twenterand,2002
+GM0188,Weerselo,GM1774,Dinkelland,2001
+GM0190,Wijhe,GM1773,Olst-Wijhe,2001
+GM0191,IJsselmuiden,GM0166,Kampen,2001
+GM0192,Zwartsluis,GM1896,Zwartewaterland,2001
+GM0194,Brederwiede,GM1708,Steenwijkerland,2001
+GM0195,IJsselham,GM1708,Steenwijkerland,2001
+GM0196,Rijnwaarden,GM0299,Zevenaar,2018
+GM0198,Ammerzoden,GM0263,Maasdriel,1999
+GM0199,Angerlo,GM0299,Zevenaar,2005
+GM0206,Bemmel,GM1705,Lingewaard,2003
+GM0207,Bergh,GM1955,Montferland,2005
+GM0211,Borculo,GM1859,Berkelland,2005
+GM0212,Brakel,GM0297,Zaltbommel,1999
+GM0218,Didam,GM1955,Montferland,2005
+GM0219,Dinxperlo,GM0197,Aalten,2005
+GM0220,Dodewaard,GM1740,Neder-Betuwe,2002
+GM0227,Echteld,GM1740,Neder-Betuwe,2002
+GM0229,Eibergen,GM1859,Berkelland,2005
+GM0231,Elst,GM1734,Overbetuwe,2001
+GM0236,Geldermalsen,GM1960,West Betuwe,2019
+GM0237,Gendringen,GM1509,Oude IJsselstreek,2005
+GM0238,Gendt,GM1705,Lingewaard,2001
+GM0239,Gorssel,GM0262,Lochem,2005
+GM0240,Groenlo,GM1586,Oost Gelre,2006
+GM0241,Groesbeek,GM1945,Berg en Dal,2016
+GM0245,Hedel,GM0263,Maasdriel,1999
+GM0247,Heerewaarden,GM0263,Maasdriel,1999
+GM0248,Hengelo (Gld.),GM1876,Bronckhorst,2005
+GM0251,Heteren,GM1734,Overbetuwe,2001
+GM0253,Hoevelaken,GM0267,Nijkerk,2000
+GM0255,Huissen,GM1705,Lingewaard,2001
+GM0256,Hummelo en Keppel,GM1876,Bronckhorst,2005
+GM0257,Kerkwijk,GM0297,Zaltbommel,1999
+GM0258,Kesteren,GM1740,Neder-Betuwe,2003
+GM0260,Lichtenvoorde,GM1586,Oost Gelre,2005
+GM0261,Lienden,GM0214,Buren,1999
+GM0264,Maurik,GM0214,Buren,1999
+GM0265,Millingen aan de Rijn,GM1945,Berg en Dal,2015
+GM0266,Neede,GM1859,Berkelland,2005
+GM0276,Rossum,GM0263,Maasdriel,1999
+GM0278,Ruurlo,GM1859,Berkelland,2005
+GM0280,Steenderen,GM1876,Bronckhorst,2005
+GM0282,Ubbergen,GM1945,Berg en Dal,2015
+GM0283,Valburg,GM1734,Overbetuwe,2001
+GM0286,Vorden,GM1876,Bronckhorst,2005
+GM0291,Warnsveld,GM0301,Zutphen,2005
+GM0292,Wehl,GM0222,Doetinchem,2005
+GM0295,Wisch,GM1509,Oude IJsselstreek,2005
+GM0298,Zelhem,GM1876,Bronckhorst,2005
+GM0304,Neerijnen,GM1960,West Betuwe,2019
+GM0305,Abcoude,GM0736,De Ronde Venen,2011
+GM0306,Amerongen,GM1581,Utrechtse Heuvelrug,2006
+GM0311,Breukelen,GM1904,Stichtse Vecht,2011
+GM0314,Cothen,GM0352,Wijk bij Duurstede,1996
+GM0315,Doorn,GM1581,Utrechtse Heuvelrug,2006
+GM0316,Driebergen-Rijsenburg,GM1581,Utrechtse Heuvelrug,2006
+GM0318,Harmelen,GM0632,Woerden,2001
+GM0325,Langbroek,GM0352,Wijk bij Duurstede,1996
+GM0326,Leersum,GM1581,Utrechtse Heuvelrug,2006
+GM0329,Loenen,GM1904,Stichtse Vecht,2011
+GM0330,Loosdrecht,GM1696,Wijdemeren,2002
+GM0332,Maarn,GM1581,Utrechtse Heuvelrug,2006
+GM0333,Maarssen,GM1904,Stichtse Vecht,2011
+GM0334,Maartensdijk,GM0310,De Bilt,2001
+GM0347,Vleuten-De Meern,GM0344,Utrecht,2001
+GM0357,Egmond,GM0373,Bergen (NH.),2001
+GM0360,Akersloot,GM0383,Castricum,2002
+GM0364,Andijk,GM0420,Medemblik,2011
+GM0365,Graft-De Rijp,GM0361,Alkmaar,2015
+GM0366,Anna Paulowna,GM1911,Hollands Kroon,2012
 GM0370,Beemster,GM0439,Purmerend,2022
+GM0372,Bennebroek,GM0377,Bloemendaal,2009
+GM0381,Bussum,GM1942,Gooise Meren,2016
+GM0390,'s-Graveland,GM1696,Wijdemeren,2002
+GM0393,Haarlemmerliede en Spaarnwoude,GM0394,Haarlemmermeer,2019
+GM0395,Harenkarspel,GM0441,Schagen,2013
+GM0398,Heerhugowaard,GM1980,Dijk en Waard,2022
+GM0412,Niedorp,GM1911,Hollands Kroon,2012
+GM0416,Langedijk,GM1980,Dijk en Waard,2022
+GM0418,Limmen,GM0383,Castricum,2002
+GM0424,Muiden,GM1942,Gooise Meren,2016
+GM0425,Naarden,GM1942,Gooise Meren,2016
+GM0426,Nederhorst den Berg,GM1696,Wijdemeren,2002
+GM0429,Obdam,GM1598,Koggenland,2007
+GM0444,Schoorl,GM0373,Bergen (NH.),2001
+GM0454,Venhuizen,GM0498,Drechterland,2006
 GM0457,Weesp,GM0363,Amsterdam,2022
+GM0458,Schermer,GM0361,Alkmaar,2015
+GM0459,Wervershoof,GM0420,Medemblik,2011
+GM0462,Wieringen,GM1911,Hollands Kroon,2012
+GM0463,Wieringermeer,GM1911,Hollands Kroon,2012
+GM0466,Wognum,GM0420,Medemblik,2007
+GM0476,Zijpe,GM0441,Schagen,2013
+GM0478,Zeevang,GM0385,Edam-Volendam,2016
+GM0480,Ter Aar,GM0569,Nieuwkoop,2007
+GM0483,Alkemade,GM1884,Kaag en Braassem,2009
+GM0491,Bergambacht,GM1931,Krimpenerwaard,2015
+GM0492,Bergschenhoek,GM1621,Lansingerland,2007
+GM0493,Berkel en Rodenrijs,GM1621,Lansingerland,2007
+GM0495,Bleiswijk,GM1621,Lansingerland,2007
+GM0497,Bodegraven,GM1901,Bodegraven-Reeuwijk,2011
+GM0499,Boskoop,GM0484,Alphen aan den Rijn,2014
+GM0501,Brielle,GM1992,Voorne aan Zee,2023
+GM0504,Dirksland,GM1924,Goeree-Overflakkee,2013
+GM0511,Goedereede,GM1924,Goeree-Overflakkee,2013
+GM0517,'s-Gravendeel,GM1963,Hoeksche Waard,2007
+GM0519,'s-Gravenzande,GM1783,Westland,2004
+GM0526,Heerjansdam,GM0642,Zwijndrecht,2003
+GM0529,Noorder-Koggenland,GM0420,Medemblik,2007
+GM0530,Hellevoetsluis,GM1992,Voorne aan Zee,2023
+GM0545,Leerdam,GM1961,Vijfheerenlanden,2019
+GM0548,Leidschendam,GM1916,Leidschendam-Voorburg,2002
+GM0552,De Lier,GM1783,Westland,2004
+GM0555,Maasland,GM1842,Midden-Delfland,2004
+GM0558,Wester-Koggenland,GM1598,Koggenland,2007
+GM0559,Middelharnis,GM1924,Goeree-Overflakkee,2013
+GM0562,Monster,GM1783,Westland,2004
+GM0563,Moordrecht,GM1892,Zuidplas,2010
+GM0565,Naaldwijk,GM1783,Westland,2004
+GM0567,Nieuwerkerk aan den IJssel,GM1892,Zuidplas,2010
+GM0568,Bernisse,GM1930,Nissewaard,2015
+GM0571,Nieuw-Lekkerland,GM1978,Molenlanden,2013
+GM0576,Noordwijkerhout,GM0575,Noordwijk,2019
+GM0577,Nootdorp,GM1926,Pijnacker-Nootdorp,2002
+GM0580,Oostflakkee,GM1924,Goeree-Overflakkee,2013
+GM0584,Oud-Beijerland,GM1963,Hoeksche Waard,2019
+GM0585,Binnenmaas,GM1963,Hoeksche Waard,2019
+GM0588,Korendijk,GM1963,Hoeksche Waard,2019
+GM0594,Pijnacker,GM1926,Pijnacker-Nootdorp,2002
+GM0595,Reeuwijk,GM1901,Bodegraven-Reeuwijk,2011
+GM0600,Rozenburg,GM0599,Rotterdam,2010
+GM0602,Rijnsburg,GM0537,Katwijk,2006
+GM0604,Sassenheim,GM1525,Teylingen,2006
+GM0607,Schipluiden,GM1842,Midden-Delfland,2004
+GM0608,Schoonhoven,GM1931,Krimpenerwaard,2015
+GM0611,Cromstrijen,GM1963,Hoeksche Waard,2019
+GM0612,Spijkenisse,GM1930,Nissewaard,2015
+GM0614,Westvoorne,GM1992,Voorne aan Zee,2023
+GM0617,Strijen,GM1963,Hoeksche Waard,2019
+GM0619,Valkenburg (ZH.),GM0537,Katwijk,2006
+GM0620,Vianen,GM1961,Vijfheerenlanden,2019
+GM0623,Vlist,GM1931,Krimpenerwaard,2015
+GM0624,Voorburg,GM1916,Leidschendam-Voorburg,2002
+GM0625,Voorhout,GM1525,Teylingen,2006
+GM0628,Warmond,GM1525,Teylingen,2006
+GM0630,Wateringen,GM1783,Westland,2004
+GM0643,Nederlek,GM1931,Krimpenerwaard,2015
+GM0644,Ouderkerk,GM1931,Krimpenerwaard,2015
+GM0645,Jacobswoude,GM1884,Kaag en Braassem,2009
+GM0649,Arnemuiden,GM0687,Middelburg (Z.),1997
+GM0650,Axel,GM0715,Terneuzen,2003
+GM0653,Gaasterlân-Sleat,GM1940,De Fryske Marren,2014
+GM0656,Brouwershaven,GM1676,Schouwen-Duiveland,1997
+GM0657,Bruinisse,GM1676,Schouwen-Duiveland,1997
+GM0660,Domburg,GM0717,Veere,1997
+GM0662,Duiveland,GM1676,Schouwen-Duiveland,1997
+GM0675,Hontenisse,GM0677,Hulst,2003
+GM0683,Wymbritseradiel,GM1900,Súdwest-Fryslân,2011
+GM0686,Mariekerke,GM0717,Veere,1997
+GM0688,Middenschouwen,GM1676,Schouwen-Duiveland,1997
+GM0689,Giessenlanden,GM1978,Molenlanden,2019
+GM0692,Oostburg,GM1714,Sluis,2003
+GM0693,Graafstroom,GM1978,Molenlanden,2013
+GM0694,Liesveld,GM1978,Molenlanden,2013
+GM0704,Sas van Gent,GM0715,Terneuzen,2003
+GM0707,Zederik,GM1961,Vijfheerenlanden,2019
+GM0710,Wûnseradiel,GM1900,Súdwest-Fryslân,2011
+GM0720,Valkenisse,GM0717,Veere,1997
+GM0725,Westerschouwen,GM1676,Schouwen-Duiveland,1997
+GM0726,Westkapelle,GM0717,Veere,1997
+GM0732,Zierikzee,GM1676,Schouwen-Duiveland,1997
+GM0733,Lingewaal,GM1960,West Betuwe,2019
+GM0738,Aalburg,GM1959,Altena,2019
+GM0739,Aarle-Rixtel,GM1659,Laarbeek,1997
+GM0741,Alphen en Riel,GM1723,Alphen-Chaam,1997
+GM0745,Bakel en Milheeze,GM1652,Gemert-Bakel,1997
+GM0746,Beek en Donk,GM1659,Laarbeek,1997
+GM0749,Bergeyk,GM1724,Bergeijk,1998
+GM0751,Berkel-Enschot,GM0855,Tilburg,1997
+GM0752,Berlicum,GM0845,Sint-Michielsgestel,1996
+GM0754,Bladel en Netersel,GM1728,Bladel,1997
+GM0756,Boxmeer,GM1982,Land van Cuijk,2022
+GM0759,Budel,GM1706,Cranendonck,1998
+GM0760,Chaam,GM1723,Alphen-Chaam,1997
+GM0763,Diessen,GM0798,Hilvarenbeek,1997
+GM0764,Dinteloord en Prinsenland,GM0851,Steenbergen,1997
+GM0767,Drunen,GM0797,Heusden,1997
+GM0768,Den Dungen,GM0845,Sint-Michielsgestel,1996
+GM0769,Dussen,GM1959,Altena,1997
+GM0776,Esch,GM0824,Oisterwijk,1996
+GM0778,Fijnaart en Heijningen,GM1709,Moerdijk,1997
+GM0781,Geldrop,GM1771,Geldrop-Mierlo,2004
+GM0782,Gemert,GM1652,Gemert-Bakel,1997
+GM0786,Grave,GM1982,Land van Cuijk,2022
+GM0787,'s-Gravenmoer,GM0766,Dongen,1997
+GM0788,Haaren,GM0824,Oisterwijk,2021
+GM0789,Halsteren,GM0748,Bergen op Zoom,1997
+GM0791,Heesch,GM1721,Bernheze,1995
+GM0793,Heeze,GM1658,Heeze-Leende,1997
+GM0795,Helvoirt,GM0824,Oisterwijk,1996
+GM0799,Hoeven,GM1655,Halderberge,1997
+GM0800,"Hoogeloon, Hapert en Casteren",GM1728,Bladel,1997
+GM0801,Hooge en Lage Mierde,GM1667,Reusel-De Mierden,1997
+GM0802,Hooge en Lage Zwaluwe,GM1719,Drimmelen,1997
+GM0803,Huijbergen,GM0873,Woensdrecht,1997
+GM0804,Klundert,GM1709,Moerdijk,1997
+GM0805,Leende,GM1658,Heeze-Leende,1997
+GM0806,Liempde,GM0757,Boxtel,1996
+GM0807,Lieshout,GM1659,Laarbeek,1997
+GM0808,Lith,GM0828,Oss,2011
+GM0810,Luyksgestel,GM1724,Bergeijk,1997
+GM0811,Maarheeze,GM1706,Cranendonck,1997
+GM0812,Made en Drimmelen,GM1719,Drimmelen,1997
+GM0814,Mierlo,GM1771,Geldrop-Mierlo,2004
+GM0815,Mill en Sint Hubert,GM1982,Land van Cuijk,2022
+GM0816,Moergestel,GM0824,Oisterwijk,1997
+GM0817,Nieuw-Ginneken,GM0758,Breda,1997
+GM0818,Nieuw-Vossemeer,GM0851,Steenbergen,1997
+GM0825,"Oost-, West- en Middelbeers",GM0823,Oirschot,1997
+GM0829,Ossendrecht,GM0873,Woensdrecht,1997
+GM0830,Oudenbosch,GM1655,Halderberge,1997
+GM0831,Oud en Nieuw Gastel,GM1655,Halderberge,1997
+GM0832,Prinsenbeek,GM0758,Breda,1997
+GM0833,Putte,GM0873,Woensdrecht,1997
+GM0834,Raamsdonk,GM0779,Geertruidenberg,1997
+GM0835,Ravenstein,GM0828,Oss,2003
+GM0836,Reusel,GM1667,Reusel-De Mierden,1997
+GM0837,Riethoven,GM1724,Bergeijk,1997
+GM0838,Roosendaal en Nispen,GM1674,Roosendaal,1997
+GM0839,Rosmalen,GM0796,'s-Hertogenbosch,1996
+GM0841,Rijsbergen,GM0879,Zundert,1997
+GM0844,Schijndel,GM1948,Meierijstad,2017
+GM0846,Sint-Oedenrode,GM1948,Meierijstad,2017
+GM0849,Sprang-Capelle,GM0867,Waalwijk,1997
+GM0850,Standdaarbuiten,GM1709,Moerdijk,1997
+GM0853,Terheijden,GM1719,Drimmelen,1997
+GM0854,Teteringen,GM0758,Breda,1997
+GM0856,Uden,GM1991,Maashorst,2022
+GM0857,Udenhout,GM0855,Tilburg,1997
+GM0860,Veghel,GM1948,Meierijstad,2017
+GM0862,"Vessem, Wintelre en Knegsel",GM0770,Eersel,1997
+GM0863,Vierlingsbeek,GM1982,Land van Cuijk,1998
+GM0864,Vlijmen,GM0797,Heusden,1997
+GM0869,Waspik,GM0867,Waalwijk,1997
+GM0870,Werkendam,GM1959,Altena,2019
+GM0871,Westerhoven,GM1724,Bergeijk,1997
+GM0872,Willemstad,GM1709,Moerdijk,1997
+GM0874,Woudrichem,GM1959,Altena,2019
+GM0875,Wouw,GM1674,Roosendaal,1997
+GM0878,Zevenbergen,GM1709,Moerdijk,1998
+GM0881,Onderbanken,GM1954,Beekdaelen,2019
+GM0885,Arcen en Velden,GM0983,Venlo,2010
+GM0890,Belfeld,GM0983,Venlo,2001
+GM0897,Born,GM1883,Sittard-Geleen,2001
+GM0898,Broekhuizen,GM1507,Horst aan de Maas,2001
+GM0902,Echt,GM1711,Echt-Susteren,2003
+GM0905,Eijsden,GM1903,Eijsden-Margraten,2011
+GM0906,Geleen,GM1883,Sittard-Geleen,2001
+GM0912,Grubbenvorst,GM1507,Horst aan de Maas,2001
+GM0913,Gulpen,GM1729,Gulpen-Wittem,1999
+GM0914,Haelen,GM1640,Leudal,2007
+GM0918,Helden,GM1894,Peel en Maas,2010
+GM0920,Heythuysen,GM1640,Leudal,2007
+GM0923,Horst,GM1507,Horst aan de Maas,2001
+GM0925,Hunsel,GM1640,Leudal,2007
+GM0929,Kessel,GM1894,Peel en Maas,2010
+GM0933,Maasbracht,GM1641,Maasgouw,2007
+GM0934,Maasbree,GM1894,Peel en Maas,2010
+GM0936,Margraten,GM1903,Eijsden-Margraten,2011
+GM0941,Meijel,GM1894,Peel en Maas,2010
+GM0951,Nuth,GM1954,Beekdaelen,2019
+GM0962,Schinnen,GM1954,Beekdaelen,2019
+GM0964,Sevenum,GM1507,Horst aan de Maas,2010
+GM0968,Sittard,GM1883,Sittard-Geleen,2001
+GM0973,Stramproy,GM0988,Weert,1998
+GM0974,Susteren,GM1711,Echt-Susteren,2003
+GM0975,Swalmen,GM0957,Roermond,2007
+GM0976,Tegelen,GM0983,Venlo,2001
+GM0977,Thorn,GM1641,Maasgouw,2007
+GM0990,Wittem,GM1729,Gulpen-Wittem,1999
+GM0993,Meerlo-Wanssum,GM1507,Horst aan de Maas,2010
+GM0996,Openbaar Lichaam Z.IJ.P.,GM0995,Lelystad,1996
+GM1651,Eemsmond,GM1966,Het Hogeland,2019
+GM1661,Reiderland,GM1895,Oldambt,2010
+GM1663,De Marne,GM1966,Het Hogeland,2019
+GM1665,Made,GM1719,Drimmelen,1998
+GM1666,Zevenhuizen-Moerkapelle,GM1892,Zuidplas,2010
+GM1670,Roggel en Neer,GM1640,Leudal,2007
+GM1671,Maasdonk,GM0796,'s-Hertogenbosch,2015
+GM1672,Rijnwoude,GM0484,Alphen aan den Rijn,2014
+GM1673,Liemeer,GM0569,Nieuwkoop,2007
+GM1679,Ambt Montfort,GM1669,Roerdalen,2007
+GM1684,Cuijk,GM1982,Land van Cuijk,2022
+GM1685,Landerd,GM1991,Maashorst,2022
+GM1691,St. Anthonis,GM1982,Land van Cuijk,1995
+GM1697,Middenveld,GM1731,Midden-Drenthe,2000
+GM1698,Sluis-Aardenburg,GM1714,Sluis,2003
+GM1702,Sint Anthonis,GM1982,Land van Cuijk,2022
+GM1722,Ferwerderadiel,GM1970,Noardeast-Fryslân,2019
+GM1908,Menameradiel,GM1949,Waadhoeke,2018
+GM1921,De Friese Meren,GM1940,De Fryske Marren,2015
+GM1927,Molenwaard,GM1978,Molenlanden,2019
+GM1937,Heel,GM1641,Maasgouw,2007
+GM1987,Menterwolde,GM1952,Midden-Groningen,2018

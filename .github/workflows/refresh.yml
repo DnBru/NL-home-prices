@@ -57,7 +57,10 @@ jobs:
           echo "Running load with --only ${SCOPE}"
           python -m housing.cli load --only "${SCOPE}"
 
-      - name: Install dbt packages & run dbt build (seeds + models + 35 tests)
+      - name: Install dbt packages & run dbt build (seeds + models + tests)
         run: |
           python -m housing.cli dbt deps
           python -m housing.cli dbt build
+
+      - name: Refresh 3-year statsmodels ETS forecasts in marts.mart_forecast
+        run: python -m housing.cli forecast --horizon 3

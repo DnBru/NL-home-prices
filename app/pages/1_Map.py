@@ -38,7 +38,7 @@ st.sidebar.markdown("### Map Controls")
 level_label = st.sidebar.radio(
     "Geographic Level",
     options=[
-        "Gemeente (120 Municipalities)",
+        f"Gemeente ({len(munis_df)} Municipalities)",
         "Wijk (Districts)",
         "Buurt (Neighbourhoods)",
     ],
@@ -48,17 +48,54 @@ region_type = level_label.split(" ")[0]
 
 if region_type == "Gemeente":
     metric_options = {
-        "Sale Price / Personal Income (x)": ("price_to_income_ratio", "with_price_ratio", False),
-        "WOZ / Personal Income (x)": ("woz_to_income_ratio", "with_woz_ratio", False),
-        "Average Sale Price (EUR)": ("avg_sale_price_eur", "with_sale_price", True),
-        "Average WOZ Valuation (EUR)": ("avg_woz_eur", "with_woz", True),
-        "Average Personal Income (EUR)": ("avg_income_recipient_eur", "with_income", True),
+        "Sale Price / Personal Income (x)": (
+            "price_to_income_ratio",
+            "with_price_ratio",
+            False,
+        ),
+        "WOZ / Personal Income (x)": (
+            "woz_to_income_ratio",
+            "with_woz_ratio",
+            False,
+        ),
+        "Sale Price / WOZ Valuation (x)": (
+            "sale_to_woz_ratio",
+            "with_sale_woz_ratio",
+            False,
+        ),
+        "Average Sale Price (EUR)": (
+            "avg_sale_price_eur",
+            "with_sale_price",
+            True,
+        ),
+        "Average WOZ Valuation (EUR)": (
+            "avg_woz_eur",
+            "with_woz",
+            True,
+        ),
+        "Average Personal Income (EUR)": (
+            "avg_income_recipient_eur",
+            "with_income",
+            True,
+        ),
     }
 else:
     metric_options = {
-        "WOZ / Personal Income (x)": ("woz_to_income_ratio", "with_woz_ratio", False),
-        "Average WOZ Valuation (EUR)": ("avg_woz_eur", "with_woz", True),
-        "Average Personal Income (EUR)": ("avg_income_recipient_eur", "with_income", True),
+        "WOZ / Personal Income (x)": (
+            "woz_to_income_ratio",
+            "with_woz_ratio",
+            False,
+        ),
+        "Average WOZ Valuation (EUR)": (
+            "avg_woz_eur",
+            "with_woz",
+            True,
+        ),
+        "Average Personal Income (EUR)": (
+            "avg_income_recipient_eur",
+            "with_income",
+            True,
+        ),
     }
 
 metric_label = st.sidebar.selectbox("Colour Metric", options=list(metric_options.keys()))
@@ -80,14 +117,20 @@ selected_year = st.sidebar.selectbox(
 
 selected_muni: str | None = None
 if region_type != "Gemeente":
-    options = ["GM0599", "__ALL__", *[c for c in munis_df["municipality_code"] if c != "GM0599"]]
+    options = [
+        "GM0599",
+        "__ALL__",
+        *[c for c in munis_df["municipality_code"] if c != "GM0599"],
+    ]
     name_map = dict(zip(munis_df["municipality_code"], munis_df["municipality_name"], strict=False))
     chosen_scope = st.sidebar.selectbox(
         "Municipality Focus",
         options=options,
         index=0,
         format_func=lambda c: (
-            "All 120 Randstad municipalities" if c == "__ALL__" else f"{name_map.get(c, c)} ({c})"
+            f"All {len(munis_df)} Dutch municipalities"
+            if c == "__ALL__"
+            else f"{name_map.get(c, c)} ({c})"
         ),
     )
     selected_muni = None if chosen_scope == "__ALL__" else chosen_scope
@@ -100,7 +143,7 @@ with st.spinner("Loading PostGIS polygons..."):
     layer_df = get_map_layer(int(selected_year), region_type, selected_muni)
 
 scope_title = (
-    "All 120 Randstad Municipalities"
+    f"All {len(munis_df)} Dutch Municipalities"
     if selected_muni is None
     else f"{layer_df['municipality_name'].iloc[0]} ({selected_muni})"
     if not layer_df.empty
@@ -126,6 +169,45 @@ if total_count > 0 and (valid_count / total_count) < 0.35 and selected_year > re
         "**Colour Metric** to **Average WOZ Valuation (EUR)**."
     )
 
+ranked_areas = layer_df.dropna(subset=[metric_col]).sort_values(metric_col, ascending=False)
+
+if region_type != "Gemeente" and selected_muni is not None and len(ranked_areas) >= 2:
+    vals = ranked_areas[metric_col].astype(float)
+    top_row = ranked_areas.iloc[0]
+    bot_row = ranked_areas.iloc[-1]
+    med_val = float(vals.median())
+    p90_p10 = float(vals.quantile(0.90) - vals.quantile(0.10))
+    full_gap = float(vals.max() - vals.min())
+
+    def _fmt_kpi(v: float) -> str:
+        return f"EUR {v:,.0f}" if is_currency else f"{v:.2f}x"
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric(
+        f"Lowest {region_type}",
+        _fmt_kpi(float(bot_row[metric_col])),
+        delta=str(bot_row["region_name"]),
+        delta_color="off",
+    )
+    c2.metric(
+        f"Intra-City Median ({len(ranked_areas)} areas)",
+        _fmt_kpi(med_val),
+        delta=metric_label.split(" (")[0],
+        delta_color="off",
+    )
+    c3.metric(
+        f"Highest {region_type}",
+        _fmt_kpi(float(top_row[metric_col])),
+        delta=str(top_row["region_name"]),
+        delta_color="off",
+    )
+    c4.metric(
+        "Inequality Spread (P90 – P10)",
+        _fmt_kpi(p90_p10),
+        delta=f"Max–Min range: {_fmt_kpi(full_gap)}",
+        delta_color="off",
+    )
+
 fig = build_choropleth_map(
     layer_df,
     metric_col=metric_col,
@@ -136,7 +218,6 @@ fig = build_choropleth_map(
 )
 st.plotly_chart(fig, width="stretch", theme=None)
 
-ranked_areas = layer_df.dropna(subset=[metric_col]).sort_values(metric_col, ascending=False)
 if not ranked_areas.empty:
     with st.expander(f"Inspect {region_type} values in current view ({len(ranked_areas):,} rows)"):
         cols = [
@@ -151,4 +232,5 @@ if not ranked_areas.empty:
         if region_type == "Gemeente":
             cols.insert(4, "avg_sale_price_eur")
             cols.insert(7, "price_to_income_ratio")
+            cols.insert(9, "sale_to_woz_ratio")
         st.dataframe(ranked_areas[cols], width="stretch", hide_index=True)

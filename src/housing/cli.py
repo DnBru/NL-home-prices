@@ -29,6 +29,15 @@ def run_dbt(dbt_args: list[str]) -> None:
         sys.exit(result.returncode)
 
 
+def run_forecast(horizon: int) -> None:
+    """Fit statsmodels ETS forecasts and save to marts.mart_forecast."""
+    if str(PROJECT_ROOT) not in sys.path:
+        sys.path.insert(0, str(PROJECT_ROOT))
+    from analysis.forecast import run_and_save_forecasts
+
+    run_and_save_forecasts(horizon_years=horizon)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="NL Housing Affordability pipeline CLI")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -42,7 +51,13 @@ def main() -> None:
     dbt_parser = subparsers.add_parser("dbt", help="Run dbt commands with .env loaded")
     dbt_parser.add_argument("dbt_args", nargs=argparse.REMAINDER, help="Arguments passed to dbt")
 
+    fc_parser = subparsers.add_parser(
+        "forecast", help="Generate statsmodels ETS forecasts into marts.mart_forecast"
+    )
+    fc_parser.add_argument("--horizon", type=int, default=3, help="Forecast horizon in years")
+
     args = parser.parse_args()
+
     if args.command == "ingest":
         if args.only in ("all", "cbs"):
             ingest_cbs_prices()
@@ -59,6 +74,8 @@ def main() -> None:
         if not args.dbt_args:
             raise SystemExit("Provide a dbt subcommand, e.g.: python -m housing.cli dbt debug")
         run_dbt(args.dbt_args)
+    elif args.command == "forecast":
+        run_forecast(args.horizon)
 
 
 if __name__ == "__main__":

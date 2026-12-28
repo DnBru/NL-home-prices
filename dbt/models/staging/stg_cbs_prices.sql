@@ -5,7 +5,7 @@ with source as (
 cleaned as (
     select
         trim("RegioS") as region_code,
-        trim(region_name) as region_name,
+        regexp_replace(trim(region_name), '\s*\(gemeente\)$', '') as region_name,
         cast(left(trim("Perioden"), 4) as integer) as stat_year,
         cast("GemiddeldeVerkoopprijs_1" as numeric(12, 2)) as avg_sale_price_eur,
         source_table_id,

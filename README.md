@@ -1,151 +1,120 @@
-# Dutch Housing Affordability Pipeline & PostGIS Dashboard
+# Dutch Housing Affordability Pipeline & Live Dashboard (`nl-housing-affordability`)
 
 [![CI](https://github.com/DnBru/NL-home-prices/actions/workflows/ci.yml/badge.svg)](https://github.com/DnBru/NL-home-prices/actions/workflows/ci.yml)
-[![Scheduled Data Refresh](https://github.com/DnBru/NL-home-prices/actions/workflows/refresh.yml/badge.svg)](https://github.com/DnBru/NL-home-prices/actions/workflows/refresh.yml)
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://nl-housing-db.streamlit.app)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Scheduled Warehouse Refresh](https://github.com/DnBru/NL-home-prices/actions/workflows/refresh.yml/badge.svg)](https://github.com/DnBru/NL-home-prices/actions/workflows/refresh.yml)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**Live Dashboard:** **[https://nl-housing-db.streamlit.app](https://nl-housing-db.streamlit.app)**
+**Live Interactive Dashboard:** [https://nl-housing-db.streamlit.app](https://nl-housing-db.streamlit.app)
 
-An end-to-end, open-source analytics engineering pipeline and interactive spatial dashboard tracking **31 years of Dutch housing affordability (1995?2025)** from municipal transaction prices down to individual neighbourhood (*buurt*) WOZ valuations.
-
-Currently scoped via YAML configuration to **120 Randstad municipalities** across **Utrecht (`PV26`)**, **Noord-Holland (`PV27`)**, and **Zuid-Holland (`PV28`)** ? covering **48,751** harmonised time-series rows and **42,673** PostGIS polygon-year records.
+An end-to-end geospatial data engineering and time-series forecasting pipeline tracking housing affordability across **all 342 active Dutch municipalities** (1995–2025) down to the **wijk and buurt (neighbourhood)** level, backed by **PostgreSQL + PostGIS**, **dbt**, **statsmodels**, and **Streamlit**.
 
 ---
 
-## System Architecture
+## Key 2024 Findings (National & G4 Benchmark)
 
-```mermaid
-flowchart LR
-    subgraph Sources["Open Government APIs (CC-BY 4.0)"]
-        CBS1["CBS StatLine 83625NED<br/>Sale Prices (1995?2025)"]
-        CBS2["CBS Kerncijfers (7 Tables)<br/>WOZ & Personal Income (2019?2025)"]
-        CBS3["CBS Gebieden 86059NED<br/>Province -> Gemeente Spine"]
-        PDOK["PDOK WFS 2025<br/>Gemeente / Wijk / Buurt Polygons"]
-    end
+All figures below are computed directly from CBS StatLine (`83625NED` sale prices and *Kerncijfers wijken en buurten* `84583NED`–`86059NED`), harmonised onto active 2025 municipal boundaries:
 
-    subgraph Ingest["Python 3.12 Ingestion CLI"]
-        PY["housing.cli ingest & load<br/>OData pagination + EPSG:28992 -> 4326"]
-    end
+| Municipality / Benchmark | Avg Sale Price (2024) | Avg WOZ Value (2024) | Price-to-Income Ratio | Sale-to-WOZ Ratio |
+| :--- | ---: | ---: | ---: | ---: |
+| **Amsterdam** (`GM0363`) | €617,647 | €498,000 | **12.53×** | 1.24× |
+| **Utrecht** (`GM0344`) | €519,924 | €451,000 | **11.06×** | 1.15× |
+| **The Hague ('s-Gravenhage)** (`GM0518`) | €447,417 | €362,000 | **10.19×** | 1.24× |
+| **Rotterdam** (`GM0599`) | €402,854 | €334,000 | **9.92×** | 1.21× |
+| *NL National Median (342 municipalities)* | *€440,087* | *€380,000* | *10.74×* | *1.17×* |
 
-    subgraph Warehouse["Supabase PostgreSQL 17 + PostGIS 3.3"]
-        RAW[("raw.*<br/>Idempotent TRUNCATE + load")]
-        DBT["dbt-postgres DAG<br/>staging -> intermediate -> marts<br/>+ 35 data-quality tests"]
-        MARTS[("marts.mart_affordability<br/>marts.mart_buurt_map")]
-    end
-
-    subgraph Ops["Automation & Serving"]
-        GHA["GitHub Actions<br/>ci.yml (PRs) + refresh.yml (Mon/Thu cron)"]
-        APP["Streamlit Community Cloud<br/>Plotly PostGIS Choropleths + Dark Mode"]
-    end
-
-    CBS1 & CBS2 & CBS3 & PDOK --> PY --> RAW --> DBT --> MARTS --> APP
-    GHA -.->|"triggers CLI + dbt build"| PY
-```
+- **National Spread (2024, 339/342 municipalities reporting income):**
+  - *Least affordable:* Blaricum (15.60×), Laren (NH.) (15.52×), Bloemendaal (15.32×)
+  - *Most affordable:* Terneuzen (6.94×), Brunssum (7.40×), Hulst (7.47×)
+- **Valuation & Divergence Dynamics:**
+  - **Sale-Price-to-WOZ Thermometer:** Tracks how far market transactions trade above lagged tax valuations (peaking nationally around the 2022 low-rate cycle before cooling in 2023 and re-accelerating through 2024–2025).
+  - **Price Convergence ("Ripple / Catch-Up Effect"):** Cross-sectional analysis (`2019 = 100`) shows lower-priced peripheral and commuter municipalities compounding faster in percentage terms than already-expensive core markets.
+  - **Intra-City Neighbourhood Spread:** Within major cities, neighbourhood-level (`buurt`) `P90–P10` WOZ-to-income spreads expose sharp micro-geographic inequality masked by municipal averages.
 
 ---
 
-## Key Randstad Findings (2024?2025)
-
-Affordability is measured as a transparent **Price-to-Income Ratio** (`avg_sale_price_eur / avg_income_recipient_eur` at municipality level; `avg_woz_eur / avg_income_recipient_eur` at *wijk* and *buurt* levels):
-
-- **Regional Baseline:** Across all **120 Randstad municipalities**, the median municipal price-to-income ratio reached **11.21x** in 2024 (median transaction price **EUR 502,884**, rising further to **EUR 530,604** in 2025).
-- **2.1x Regional Spread:** Ratios span from **7.56x in Den Helder** (EUR 291,964), **8.45x in Schiedam**, and **8.61x in Vlaardingen** up to **15.60x in Blaricum** (EUR 993,994), **15.52x in Laren** (EUR 1,047,685), and **15.32x in Bloemendaal** (EUR 1,043,333).
-- **G4 Urban Divergence (2024):**
-  | Municipality | Price-to-Income Ratio | Avg Sale Price | Avg Personal Income |
-  | :--- | ---: | ---: | ---: |
-  | **Amsterdam (`GM0363`)** | **12.53x** | EUR 617,647 | EUR 49,300 |
-  | **Utrecht (`GM0344`)** | **11.06x** | EUR 519,924 | EUR 47,000 |
-  | **'s-Gravenhage (`GM0518`)** | **10.19x** | EUR 447,417 | EUR 43,900 |
-  | **Rotterdam (`GM0599`)** | **9.92x** | EUR 402,854 | EUR 40,600 |
-- **Intra-City Neighbourhood Dispersion:** Drilling down to the **4,329 residential *buurten*** with published WOZ-to-income ratios reveals 2x?3x affordability gaps *inside* individual cities that municipal averages mask.
-
----
-
-## Engineering Highlights
-
-- **31-Year Municipal Merger Harmonisation (`dbt`):** Dutch municipalities merge frequently. `dbt/seeds/municipality_code_history.csv` and `int_region_codes_harmonised` map abolished `GM` codes forward to their 2025 successors using **population-weighted pre-merger prices** ? producing unbroken 1995?2025 curves for merged municipalities such as *Voorne aan Zee (`GM1992`)*, *Dijk en Waard (`GM1980`)*, *Purmerend (`GM0439`)*, and *Amsterdam + Weesp (`GM0363`)*.
-- **Two-Level PostGIS Spatial Pipeline:** Reprojects PDOK *Wijk- en Buurtkaart 2025* boundaries from Dutch RD New (`EPSG:28992`) to `EPSG:4326`, strips water bodies (`water = 'NEE'`), repairs mixed geometries into valid `MultiPolygon` shapes, and serves coordinate-rounded GeoJSON (`ST_AsGeoJSON(..., 5)`) straight from PostGIS.
-- **Config-Driven Scaling (`Zero-Rewrite`):** All table IDs, OData column mappings, and geographic filters live in `config/sources.yml` and `config/municipalities.yml` (`municipalities` -> `provinces` -> `all`).
-- **Coverage-Aware Dashboard & Persistent Dark Mode:** Automatically defaults each layer/metric pair to the latest year with >= 50% non-null CBS publication coverage (handling CBS's 1?2 year neighbourhood income lag gracefully) and supports full Light/Dark theme persistence across multipage views.
-- **Automated Testing & Twice-Weekly Cloud Refresh:** Guarded by **14 `pytest` unit tests**, **Ruff** lint/format gates (`ci.yml`), **35 `dbt` data-quality tests**, and a scheduled GitHub Actions refresh (`refresh.yml`) every Monday and Thursday at 05:00 UTC.
-
----
-
-## Methodology & Data Caveats
-
-1. **Personal vs. Household Income:** CBS *Kerncijfers Wijken en Buurten* publishes **average personal income per income recipient** (*gemiddeld persoonlijk inkomen per inkomensontvanger*) at neighbourhood resolution much earlier and more completely than household disposable income. Dual-earner households therefore experience a lower effective household price-to-income multiple than the single-earner baseline shown here.
-2. **Sale Prices vs. WOZ Valuations:** Municipal (`Gemeente`) ratios use realised arms-length dwelling sale prices (`83625NED`), whereas district (`Wijk`) and neighbourhood (`Buurt`) ratios use mean municipal tax valuations (*WOZ-waarde*), which trail market transaction prices by roughly 12 months (January 1 valuation reference date).
-3. **Privacy Suppression:** CBS suppresses income and WOZ values in low-population or non-residential zones (e.g., port terminals, business parks, polders). The map renders suppressed polygons distinctly rather than dropping them.
-
----
-
-## Repository Structure
+## Architecture
 
 ```text
-nl-housing-affordability/
-|-- .github/workflows/
-|   |-- ci.yml                  # Ruff lint, Ruff format, and Pytest on every push/PR
-|   `-- refresh.yml             # Twice-weekly cron + manual cloud ingest -> load -> dbt build
-|-- .streamlit/config.toml      # Deterministic base theme & headless server settings
-|-- app/
-|   |-- Home.py                 # Executive KPIs, Top/Bottom 10 rankings & full table
-|   |-- data_access.py          # Pooled SQLAlchemy/psycopg v3 + cached PostGIS queries
-|   |-- components/             # Theme palettes, Dark Mode CSS & pure Plotly builders
-|   `-- pages/                  # 1_Map.py (Gemeente/Wijk/Buurt), 2_Trends.py, 3_About.py
-|-- config/
-|   |-- municipalities.yml      # Active geographic scope (municipalities / provinces / all)
-|   `-- sources.yml             # CBS StatLine OData table IDs & PDOK WFS layer mappings
-|-- dbt/
-|   |-- seeds/                  # municipality_code_history.csv (1995-2025 merger lineage)
-|   |-- models/staging/         # stg_cbs_prices, stg_cbs_kerncijfers, stg_pdok_areas
-|   |-- models/intermediate/    # int_region_codes_harmonised
-|   |-- models/marts/           # mart_affordability, mart_buurt_map + schema tests
-|   `-- tests/                  # Custom SQL integrity assertions
-|-- src/housing/
-|   |-- cli.py                  # Unified `python -m housing.cli {ingest,load,dbt}`
-|   |-- db.py & settings.py     # Pydantic settings & PostGIS connection verification
-|   |-- ingest/                 # CBS OData paginator (`cbs.py`) & PDOK WFS client (`pdok.py`)
-|   `-- load.py                 # Idempotent raw schema loaders
-`-- tests/                      # Fast, DB-free unit tests for ingestion, spatial & UI logic
+CBS StatLine OData (83625NED + Kerncijfers 2019-2025 + 70739ned)   PDOK Wijk- en Buurtkaart WFS/GPKG
+                              |                                                   |
+                              +-------------------------+-------------------------+
+                                                        v
+                                      Python 3.12 Ingestion CLI (src/housing)
+                                  Idempotent chunked loads -> PostgreSQL raw schema
+                                                        |
+                                                        v
+                                       dbt-postgres + PostGIS (EPSG:4326)
+                          staging -> int_region_codes_harmonised (386 -> 342 codes) -> marts
+                                                        |
+                                 +----------------------+----------------------+
+                                 v                                             v
+                  statsmodels ETS Forecaster                    Streamlit Multipage Dashboard
+             3-yr projections + 2023-2025 backtest           National/Buurt maps, scissors index,
+            (mart_forecast, mart_forecast_backtest)          ripple scatter & 80% CI fan charts
 ```
+
+### Warehouse Footprint (Supabase PostgreSQL 17 + PostGIS 3.3)
+
+| Mart Table | Rows | Grain & Purpose |
+| :--- | ---: | :--- |
+| `marts.mart_affordability` | 133,222 | Harmonised municipality/wijk/buurt panel (1995–2025): sale prices, WOZ, personal income, and valuation ratios |
+| `marts.mart_buurt_map` | 118,312 | PostGIS polygons (`EPSG:4326`) joined to affordability metrics across 18,494 administrative geometries |
+| `marts.mart_forecast` | 2,397 | 3-year ahead `statsmodels` ETS forecasts (2026–2028) with 80% prediction intervals across all 342 municipalities |
+| `marts.mart_forecast_backtest` | 1,026 | Out-of-sample holdout backtest (trained ≤2022, evaluated on 2023–2025 actuals) |
 
 ---
 
-## Quickstart (Run Locally)
+## Methodology & Analytical Rigor
 
-**Prerequisites:** Python **3.12** and a PostgreSQL + PostGIS database (`DATABASE_URL` in `.env`).
+1. **Municipal Merger Harmonisation (1995–2025):** Dutch municipal amalgamations abolish historical `GM` codes over time. Using CBS classification history (`dbt/seeds/municipality_code_history.csv`), `int_region_codes_harmonised` maps 386 predecessor histories onto the **342 active municipalities** via population/dwelling-weighted aggregation—preventing broken time series for merged municipalities such as Voorne aan Zee (`GM1992`) or Dijk en Waard (`GM1980`).
+2. **Two-Level Spatial Zoom:** CBS publishes transaction prices (`83625NED`) only at municipal (`GM`) and provincial (`PV`) levels, whereas sub-municipal neighbourhoods (`WK`/`BU`) report tax-assessed **WOZ values**. The dashboard pairs municipal **Sale-Price-to-Income** with neighbourhood **WOZ-to-Income**, converting PDOK polygons from `EPSG:28992` (RD New) to `EPSG:4326` with PostGIS geometry repair (`ST_MakeValid`) and dynamic payload simplification for fast national rendering.
+3. **Adaptive ETS Forecasting & Out-of-Sample Backtesting (`analysis/forecast.py`):**
+   - Long transaction price histories ($T \ge 10$, 31 annual observations) use damped additive trend `ETS(A, Ad, N)`; short post-2019 ratio panels ($T < 10$) select between `ETS(A, Ad, N)` and flat-level `ETS(A, N, N)` via `AICc` with estimated initialization to prevent small-sample trend overshoot, bridging CBS's 1-year income publication lag.
+   - **Holdout Calibration (2023–2025 test window, trained through 2022 across 342 municipalities):** Median MAPE **11.66%** (mean MAPE **12.32%**), RMSE **€68,497**, and empirical 80% prediction-interval coverage of **32.2%** across one of the sharpest interest-rate inflection periods in recent Dutch housing history.
+4. **Income Denominator Caveat:** CBS *Kerncijfers* reports **mean personal income per income recipient** (*gemiddeld persoonlijk inkomen per inkomensontvanger*). Because dual-earner households pool income when bidding on homes, personal-income multiples run higher than household-income mortgage multiples; all ratios should be interpreted consistently as a standardised cross-regional affordability index.
+
+---
+
+## Local Quickstart (Python 3.12)
 
 ```powershell
-# 1. Create and activate virtual environment (Windows PowerShell)
-python -m venv .venv
+# 1. Clone and create virtual environment
+git clone https://github.com/DnBru/NL-home-prices.git
+cd NL-home-prices
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
-# 2. Install runtime + developer dependencies
-pip install -r requirements-dev.txt
+pip install -r requirements.txt -r requirements-dev.txt
 pip install -e .
 
-# 3. Configure database connection
-Copy-Item .env.example .env
-# Edit .env and set DATABASE_URL=postgresql+psycopg://...
+# 2. Configure PostgreSQL + PostGIS connection string in .env
+# DATABASE_URL=postgresql+psycopg://user:password@host:5432/dbname
 
-# 4. Run end-to-end pipeline (ingest -> load -> dbt build)
-python -m housing.cli ingest --only all
-python -m housing.cli load --only all
-python -m housing.cli dbt deps
-python -m housing.cli dbt build
+# 3. Verify database & PostGIS gate
+python -c "from housing.db import check_connection; check_connection()"
 
-# 5. Launch the dashboard & run quality checks
-streamlit run app/Home.py
-ruff check .
-pytest -v
+# 4. Run ingestion, dbt transformations/tests, and ETS forecasts
+python -m housing.cli ingest-prices
+python -m housing.cli ingest-kerncijfers
+python -m housing.cli ingest-pdok
+dbt seed --project-dir dbt --profiles-dir dbt --full-refresh
+dbt build --project-dir dbt --profiles-dir dbt
+python -m housing.cli forecast
+
+# 5. Launch the dashboard locally
+streamlit run app/Home.py --server.headless false
 ```
 
 ---
 
-## Data Attribution & License
+## Quality Gates & CI/CD
 
-- **Statistical Data:** Statistics Netherlands (**CBS StatLine** ? tables `83625NED`, `86059NED`, and *Kerncijfers Wijken en Buurten* 2019?2025), licensed under **[CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)**.
-- **Geospatial Boundaries:** CBS / Kadaster via **PDOK** (*Wijk- en Buurtkaart 2025* WFS), licensed under **[CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)**.
-- **Source Code:** Released under the **[MIT License](LICENSE)**.
+- **Continuous Integration (`.github/workflows/ci.yml`):** Enforces `ruff check .`, `ruff format --check .`, and `pytest -v` on every push and pull request.
+- **Data Quality (`dbt/models/`):** Schema + custom range assertions across staging, intermediate, and mart models (zero leaked abolished `GM` codes, valid PostGIS geometries, bounded affordability ratios).
+- **Scheduled Refresh (`.github/workflows/refresh.yml`):** Monthly automated GitHub Actions pipeline re-ingesting CBS/PDOK releases, running `dbt build`, and refreshing `statsmodels` forecasts and holdout backtests in Supabase.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE). Data sourced from [CBS StatLine](https://opendata.cbs.nl) and [PDOK](https://www.pdok.nl) (CC-BY 4.0).

@@ -1,11 +1,13 @@
-# Scope modes:
-#   - "municipalities" : ingest only the explicit GM codes listed below (Phases 1-4: Rotterdam)
-#   - "provinces"      : resolve all municipalities inside the listed PV codes (PV26, PV27, PV28)
-#   - "all"            : ingest all ~340 Dutch municipalities (Phase 7)
-mode: "provinces"
+# Scope modes supported:
+#   mode: "municipalities" -> filters to explicit `municipalities` list (e.g. ["GM0599"])
+#   mode: "provinces"      -> resolves all active GMs in `provinces` (e.g. ["PV26", "PV27", "PV28"])
+#   mode: "all"            -> ingests all ~342 Dutch municipalities nationwide
+mode: "all"
+
 municipalities:
-  - "GM0599"  # Rotterdam
+  - "GM0599" # Rotterdam
+
 provinces:
-  - "PV26"    # Utrecht (26 municipalities in 2025)
-  - "PV27"    # Noord-Holland (44 municipalities in 2025)
-  - "PV28"    # Zuid-Holland (50 municipalities in 2025)
+  - "PV26" # Utrecht
+  - "PV27" # Noord-Holland
+  - "PV28" # Zuid-Holland
