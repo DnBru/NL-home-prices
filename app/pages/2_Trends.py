@@ -35,10 +35,16 @@ st.set_page_config(
 )
 
 palette = render_sidebar_theme()
-munis_df = get_municipalities()
-name_lookup = dict(zip(munis_df["municipality_code"], munis_df["municipality_name"], strict=False))
-all_codes = list(munis_df["municipality_code"])
 
+munis_df = get_municipalities()
+name_lookup = dict(
+    zip(
+        munis_df["municipality_code"],
+        munis_df["municipality_name"],
+        strict=False,
+    )
+)
+all_codes = list(munis_df["municipality_code"])
 preferred_defaults = ["GM0599", "GM0363", "GM0344", "GM0518", "GM1992"]
 default_codes = [c for c in preferred_defaults if c in all_codes] or all_codes[:3]
 
@@ -124,7 +130,8 @@ with tab_ratio:
     if ratio_df.empty:
         st.info(
             "Price-to-income ratios combine `83625NED` prices with CBS *Kerncijfers* "
-            "incomes (available from **2019** onward). Expand the Year Window to include 2019–2024."
+            "incomes (available from **2019** onward). Expand the Year Window to "
+            "include 2019–2024."
         )
     else:
         st.plotly_chart(
@@ -161,9 +168,9 @@ with tab_index:
         st.caption(
             "**How to read the scissors chart:** Solid lines track cumulative house-price "
             "growth (`2019 = 100`, through 2025) while same-colour dotted lines track "
-            "nominal personal income growth (`2019 = 100`, through 2024). A widening vertical "
-            "gap between a municipality's solid and dotted curves directly drives worsening "
-            "price-to-income affordability."
+            "nominal personal income growth (`2019 = 100`, through 2024). A widening "
+            "vertical gap between a municipality's solid and dotted curves directly "
+            "drives worsening price-to-income affordability."
         )
 
 with tab_woz_gap:
@@ -187,11 +194,12 @@ with tab_woz_gap:
             theme=None,
         )
         st.caption(
-            "**Why Sale Price / WOZ measures market momentum:** Statutory Dutch WOZ tax "
-            "assessments in year $t$ reflect a lagged **January 1 of year $t - 1$** valuation "
-            "reference date (*waardepeildatum*). Ratios well above `1.00x` signal fast-rising "
-            "spot prices outrunning lagged tax valuations (2021–2022 and 2024–2025), "
-            "whereas compression toward `1.00x` captures the 2023 interest-rate cooling."
+            r"**Why Sale Price / WOZ measures market momentum:** Statutory Dutch WOZ tax "
+            r"assessments in year $t$ reflect a lagged **January 1 of year $t - 1$** "
+            r"valuation reference date (*waardepeildatum*). Ratios well above `1.00x` "
+            r"signal fast-rising spot prices outrunning lagged tax valuations "
+            r"(2021–2022 and 2024–2025), whereas compression toward `1.00x` captures "
+            r"the 2023 interest-rate cooling."
         )
 
 with tab_yoy:
@@ -211,11 +219,12 @@ with tab_yoy:
 
 if show_forecast and forecast_df is not None and not forecast_df.empty:
     st.caption(
-        "**Forecast methodology & caveat:** Sale prices ($T = 31$, 1995–2025) use damped-trend "
-        "`ETS(A,Ad,N)` so recent rebounds do not extrapolate exponentially; short ratio series "
-        "($T = 5\text{–}6$, 2019–2024) use parsimonious 2-parameter local-level `ETS(A,N,N)` to "
-        "avoid small-sample overfitting. Univariate bands reflect historical volatility and do "
-        "not condition on ECB mortgage rates or new construction supply."
+        r"**Forecast methodology & caveat:** Sale prices ($T = 31$, 1995–2025) use "
+        r"damped-trend `ETS(A,Ad,N)` so recent rebounds do not extrapolate exponentially; "
+        r"short ratio series ($T = 5\text{–}6$, 2019–2024) use parsimonious 2-parameter "
+        r"local-level `ETS(A,N,N)` to avoid small-sample overfitting. Univariate bands "
+        r"reflect historical volatility and do not condition on ECB mortgage rates or "
+        r"new construction supply."
     )
 
 stitched_munis = (
@@ -248,10 +257,10 @@ if not all_backtest_df.empty:
         expanded=False,
     ):
         st.markdown(
-            "To audit forecast accuracy and uncertainty calibration, `ETS(A,Ad,N)` was "
-            "trained strictly on **1995–2022** data across all **342 municipalities** "
-            "and evaluated out-of-sample on **2023–2025** against a **Naive Random-Walk "
-            "baseline** ($\\hat{y}_{2022+h} = y_{2022}$):"
+            r"To audit forecast accuracy and uncertainty calibration, `ETS(A,Ad,N)` was "
+            r"trained strictly on **1995–2022** data across all **342 municipalities** "
+            r"and evaluated out-of-sample on **2023–2025** against a **Naive Random-Walk "
+            r"baseline** ($\hat{y}_{2022+h} = y_{2022}$):"
         )
         summary_bt = summarize_backtest_metrics(all_backtest_df).rename(
             columns={
@@ -269,11 +278,11 @@ if not all_backtest_df.empty:
             "**Regime-break takeaway:** Training ended at the 2022 ultra-low-interest-rate "
             "peak right before ECB rate hikes temporarily cooled 2023 Dutch prices. "
             "Extrapolating 2020–2022 momentum caused `ETS(A,Ad,N)` to overshoot in "
-            "`2023 (h=1)` (`16.4%` empirical 80% CI coverage vs. `80%` nominal). As structural "
-            "price growth resumed in `2024–2025`, Naive error nearly tripled (`4.67%` "
-            "→ `12.20%` MAPE) while `ETS` 80% interval coverage rebounded nearly 3× "
-            "to `47.1%` — illustrating why univariate confidence fans represent "
-            "*within-regime* volatility rather than macro rate-shock scenarios."
+            "`2023 (h=1)` (`16.4%` empirical 80% CI coverage vs. `80%` nominal). As "
+            "structural price growth resumed in `2024–2025`, Naive error nearly tripled "
+            "(`4.67%` → `12.20%` MAPE) while `ETS` 80% interval coverage rebounded "
+            "nearly 3× to `47.1%` — illustrating why univariate confidence fans "
+            "represent *within-regime* volatility rather than macro rate-shock scenarios."
         )
         sel_bt = all_backtest_df[all_backtest_df["municipality_code"].isin(selected_codes)]
         if not sel_bt.empty:
